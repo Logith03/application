@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple Blog App</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    .blog-form{
+      background:#fff;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom:30px;
+    }
+
+    .blog-form input,
+    .blog-form textarea{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:1px solid #ccc;
+      border-radius:6px;
+      font-size:16px;
+    }
+
+    .blog-form button{
+      background:#007bff;
+      color:white;
+      padding:12px 20px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    .blog-form button:hover{
+      background:#0056b3;
+    }
+
+    .posts{
+      display:grid;
+      gap:20px;
+    }
+
+    .post{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .post h2{
+      margin-bottom:10px;
+      color:#222;
+    }
+
+    .post p{
+      color:#555;
+      line-height:1.6;
+    }
+
+    .post .actions{
+      margin-top:15px;
+    }
+
+    .post button{
+      padding:8px 14px;
+      margin-right:10px;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    .delete-btn{
+      background:#dc3545;
+      color:white;
+    }
+
+    .edit-btn{
+      background:#28a745;
+      color:white;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>My Blog Application</h1>
+
+    <div class="blog-form">
+      <input type="text" id="title" placeholder="Enter blog title">
+      <textarea id="content" rows="5" placeholder="Write your blog content..."></textarea>
+      <button onclick="addPost()">Publish Post</button>
+    </div>
+
+    <div class="posts" id="postsContainer">
+      <!-- Blog posts appear here -->
+    </div>
+  </div>
+
+  <script>
+    let posts = [];
+    let editIndex = -1;
+
+    function addPost() {
+      const title = document.getElementById("title").value;
+      const content = document.getElementById("content").value;
+
+      if(title === "" || content === "") {
+        alert("Please fill all fields");
+        return;
+      }
+
+      if(editIndex === -1){
+        posts.push({ title, content });
+      } else {
+        posts[editIndex] = { title, content };
+        editIndex = -1;
+      }
+
+      document.getElementById("title").value = "";
+      document.getElementById("content").value = "";
+
+      displayPosts();
+    }
+
+    function displayPosts() {
+      const container = document.getElementById("postsContainer");
+      container.innerHTML = "";
+
+      posts.forEach((post, index) => {
+        container.innerHTML += `
+          <div class="post">
+            <h2>${post.title}</h2>
+            <p>${post.content}</p>
+
+            <div class="actions">
+              <button class="edit-btn" onclick="editPost(${index})">
+                Edit
+              </button>
+
+              <button class="delete-btn" onclick="deletePost(${index})">
+                Delete
+              </button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function deletePost(index){
+      posts.splice(index, 1);
+      displayPosts();
+    }
+
+    function editPost(index){
+      document.getElementById("title").value = posts[index].title;
+      document.getElementById("content").value = posts[index].content;
+
+      editIndex = index;
+    }
+  </script>
+
+</body>
+</html>
